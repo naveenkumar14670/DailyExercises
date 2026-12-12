@@ -50,8 +50,7 @@
   section.main-section {
     margin-bottom: 48px;
     display: grid;
-    grid-template-columns: repeat(2, 280px);
-    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 14px 18px;
     align-items: start;
   }
@@ -70,7 +69,7 @@
     border-radius: 10px;
     padding: 16px 18px;
     margin-bottom: 0;
-    max-width: 340px;
+    min-width: 0;
     transition: background 0.15s ease, transform 0.15s ease;
   }
   .exercise:hover {
@@ -86,6 +85,8 @@
     gap: 10px;
   }
   .phase {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
@@ -146,9 +147,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 240px;
-    height: 240px;
-    max-width: 100%;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     margin-top: 4px;
     border-radius: 8px;
     overflow: hidden;
@@ -158,6 +158,7 @@
   }
   a.vtile img {
     display: block;
+    max-width: 100%;
     object-fit: cover;
   }
   a.vtile[href*="/shorts/"] img {
@@ -188,14 +189,23 @@
     pointer-events: none;
   }
   a.vtile:hover .play { background: rgba(255, 0, 0, 0.9); }
+  img { max-width: 100%; }
+  @media (min-width: 1500px) {
+    .wrap { max-width: 1040px; }
+  }
   @media (max-width: 760px) {
     .wrap { padding: 28px 14px 64px; }
     header.page h1 { font-size: 26px; }
-    section.main-section {
-      grid-template-columns: 1fr;
-      justify-content: stretch;
-    }
-    .exercise { max-width: 100%; }
+    h2.section-title { font-size: 20px; }
+    .exercise { padding: 14px; }
+    .exercise h3 { font-size: 16px; }
+  }
+  @media (max-width: 420px) {
+    .wrap { padding: 20px 10px 48px; }
+    a.vtile { aspect-ratio: 4 / 5; }
+  }
+  @media (hover: none) {
+    .exercise:hover { transform: none; }
   }
   html { scroll-behavior: smooth; }
   section.main-section { scroll-margin-top: 24px; }
@@ -265,6 +275,7 @@
   <a href="#warmup">Warmup</a>
   <a href="#cardio">Cardio</a>
   <a href="#chest">Chest</a>
+  <a href="#shoulders">Shoulders</a>
   <a href="#abs">Abs</a>
   <a href="#legs">Legs</a>
   <a href="#face">Face</a>
@@ -285,32 +296,7 @@
   <section class="main-section" id="warmup">
     <h2 class="section-title">Warmup</h2>
 
-    <!-- Pulse Raiser -->
-    <div class="exercise">
-      <h3>Jumping Jacks <span class="phase pulse">Pulse Raiser</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/bT2iY8IjEU0" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/bT2iY8IjEU0/hqdefault.jpg" alt="Jumping Jacks" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>High Knees <span class="phase pulse">Pulse Raiser</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/0X0Q8wKLEfo" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/0X0Q8wKLEfo/hqdefault.jpg" alt="High Knees" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Butt Kicks <span class="phase pulse">Pulse Raiser</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/7QOySDeqJfU" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/7QOySDeqJfU/hqdefault.jpg" alt="Butt Kicks" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <!-- Upper Body -->
+    <!-- Head to toe -->
     <div class="exercise">
       <h3>Neck Rotations <span class="phase upper">Upper Body</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/RtNKG6dZpLg" target="_blank" rel="noopener">
@@ -336,6 +322,14 @@
     </div>
 
     <div class="exercise">
+      <h3>Wrist Rotations <span class="phase upper">Upper Body</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/sD5rYQZRos8" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/sD5rYQZRos8/hqdefault.jpg" alt="Wrist Rotations" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
       <h3>Overhead Tricep Stretch <span class="phase upper">Upper Body</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/-7UYYTHcL94" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/-7UYYTHcL94/hqdefault.jpg" alt="Overhead Tricep Stretch" loading="lazy">
@@ -352,31 +346,6 @@
     </div>
 
     <div class="exercise">
-      <h3>Wrist Rotations <span class="phase upper">Upper Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/sD5rYQZRos8" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/sD5rYQZRos8/hqdefault.jpg" alt="Wrist Rotations" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <!-- Core -->
-    <div class="exercise">
-      <h3>Torso Twists <span class="phase core">Core</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/s0fuBoeH_2I" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/s0fuBoeH_2I/hqdefault.jpg" alt="Torso Twists" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Standing Crunch <span class="phase core">Core</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/_U2VIIsEG-4" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/_U2VIIsEG-4/hqdefault.jpg" alt="Standing Crunch" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
       <h3>Hip Circles <span class="phase core">Core</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/fhosmniT48I" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/fhosmniT48I/hqdefault.jpg" alt="Hip Circles" loading="lazy">
@@ -384,27 +353,10 @@
       </a>
     </div>
 
-    <!-- Lower Body -->
     <div class="exercise">
-      <h3>Leg Swings <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/7YMIIpxHJEc" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/7YMIIpxHJEc/hqdefault.jpg" alt="Leg Swings" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Knee Hugs <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtu.be/ovgnoeaaZRI" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/ovgnoeaaZRI/hqdefault.jpg" alt="Knee Hugs" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Butterfly Stretch (seated) <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/aWeHj7psraQ" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/aWeHj7psraQ/hqdefault.jpg" alt="Butterfly Stretch" loading="lazy">
+      <h3>Torso Twists <span class="phase core">Core</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/s0fuBoeH_2I" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/s0fuBoeH_2I/hqdefault.jpg" alt="Torso Twists" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -418,26 +370,17 @@
     </div>
 
     <div class="exercise">
-      <h3>Lunges with Twists <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/peb887Bc0-Q" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/peb887Bc0-Q/hqdefault.jpg" alt="Lunges with Twists" loading="lazy">
+      <h3>Cross Over Toe Touch <span class="phase core">Full Body / Core</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/MdB6GYiVxSI" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/MdB6GYiVxSI/hqdefault.jpg" alt="Cross Over Toe Touch" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
 
     <div class="exercise">
-      <h3>Squats <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/eFEVKmp3M4g" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/eFEVKmp3M4g/hqdefault.jpg" alt="Squats" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <!-- Full-Body Integration -->
-    <div class="exercise">
-      <h3>Inch Worms <span class="phase full">Full-Body Integration</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/7jeW4v_oaes" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/7jeW4v_oaes/hqdefault.jpg" alt="Inch Worms" loading="lazy">
+      <h3>Butterfly Stretch (seated) <span class="phase lower">Lower Body</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/aWeHj7psraQ" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/aWeHj7psraQ/hqdefault.jpg" alt="Butterfly Stretch" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -450,14 +393,6 @@
     <h2 class="section-title">Cardio</h2>
 
     <div class="exercise">
-      <h3>Under the Hip Claps <span class="phase full">Standing / Full Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/I-CGbZ9UrKk" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/I-CGbZ9UrKk/hqdefault.jpg" alt="Under the Hip Claps" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
       <h3>Same Side &amp; Opposite Side Knee Raises <span class="phase full">Standing / Full Body</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/7Lb007em4J0" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/7Lb007em4J0/hqdefault.jpg" alt="Same Side & Opposite Side Knee Raises" loading="lazy">
@@ -466,9 +401,17 @@
     </div>
 
     <div class="exercise">
-      <h3>Squat Pulse <span class="phase lower">Lower Body</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/bI3l8KPKNrI" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/bI3l8KPKNrI/hqdefault.jpg" alt="Squat Pulse" loading="lazy">
+      <h3>Under the Hip Claps <span class="phase full">Standing / Full Body</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/I-CGbZ9UrKk" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/I-CGbZ9UrKk/hqdefault.jpg" alt="Under the Hip Claps" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Squats <span class="phase lower">Lower Body</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/eFEVKmp3M4g" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/eFEVKmp3M4g/hqdefault.jpg" alt="Squats" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -482,9 +425,25 @@
     </div>
 
     <div class="exercise">
-      <h3>Cross Over Toe Touch <span class="phase core">Full Body / Core</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/MdB6GYiVxSI" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/MdB6GYiVxSI/hqdefault.jpg" alt="Cross Over Toe Touch" loading="lazy">
+      <h3>Jumping Jacks <span class="phase pulse">Pulse Raiser</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/bT2iY8IjEU0" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/bT2iY8IjEU0/hqdefault.jpg" alt="Jumping Jacks" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Butt Kicks <span class="phase pulse">Pulse Raiser</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/7QOySDeqJfU" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/7QOySDeqJfU/hqdefault.jpg" alt="Butt Kicks" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>High Knees <span class="phase pulse">Pulse Raiser</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/0X0Q8wKLEfo" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/0X0Q8wKLEfo/hqdefault.jpg" alt="High Knees" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -521,14 +480,6 @@
     </div>
 
     <div class="exercise">
-      <h3>Single Arm Wall Push <span class="phase upper">Beginner / Unilateral</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/K-79PVxB-1g" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/K-79PVxB-1g/hqdefault.jpg" alt="Single Arm Wall Push" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
       <h3>Incline Pushups <span class="phase upper">Easy</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/NEdo_I3OuVk" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/NEdo_I3OuVk/hqdefault.jpg" alt="Incline Pushups" loading="lazy">
@@ -554,8 +505,8 @@
 
     <div class="exercise">
       <h3>Pushups to Child's Pose <span class="phase upper">Finisher / Stretch</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/RChVmZfatyI" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/RChVmZfatyI/hqdefault.jpg" alt="Pushups to Child's Pose" loading="lazy">
+      <a class="vtile" href="https://youtube.com/shorts/-fUIg413N5g" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/-fUIg413N5g/hqdefault.jpg" alt="Pushups to Child's Pose" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -563,14 +514,103 @@
   </section>
   <!-- =================== END CHEST =================== -->
 
+  <!-- ===================== SHOULDERS ===================== -->
+  <section class="main-section" id="shoulders">
+    <h2 class="section-title">Shoulders</h2>
+
+    <div class="exercise">
+      <h3>Shoulder Exercises <span class="phase upper">Posture &middot; Neck Hump &middot; Upper Back</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/r6ywTBBs4iE" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/r6ywTBBs4iE/hq1.jpg" alt="Shoulder Exercises" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+  </section>
+  <!-- =================== END SHOULDERS =================== -->
+
   <!-- ===================== ABS ===================== -->
   <section class="main-section" id="abs">
     <h2 class="section-title">Abs</h2>
+
+    <!-- Seated &amp; Kneeling -->
+    <div class="exercise">
+      <h3>Seated Side Bend <span class="phase core">Obliques / Seated</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/W4rR8rZWAXg" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/W4rR8rZWAXg/hq2.jpg" alt="Seated Side Bend" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Kneeling Heel Touches <span class="phase core">Waist / Kneeling</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=JPuiUKeJ_1A" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/JPuiUKeJ_1A/hqdefault.jpg" alt="Kneeling Heel Touches" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Kneeling Side Crunches <span class="phase core">Waist / Kneeling</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=JPuiUKeJ_1A&amp;start=11" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/JPuiUKeJ_1A/hq2.jpg" alt="Kneeling Side Crunches" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Kneeling Floor Punches <span class="phase core">Obliques / Kneeling</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=JPuiUKeJ_1A&amp;start=6" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/JPuiUKeJ_1A/hq1.jpg" alt="Kneeling Floor Punches" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Kneeling Floor Touches Behind Feet <span class="phase core">Belly / Kneeling</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=JPuiUKeJ_1A&amp;start=17" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/JPuiUKeJ_1A/hq3.jpg" alt="Kneeling Floor Touches Behind Feet" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Kneeling Lunges <span class="phase core">Lower Back / Kneeling</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=JPuiUKeJ_1A&amp;start=22" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/JPuiUKeJ_1A/hqdefault.jpg" alt="Kneeling Lunges" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Cat Pose Knee Lifts <span class="phase core">Deep Core</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=3E72f8xfe9s&amp;start=7" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/3E72f8xfe9s/hq1.jpg" alt="Cat Pose Knee Lifts" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <!-- Lying down -->
+    <div class="exercise">
+      <h3>Dead Bug <span class="phase core">Core Control / Lower Back</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=3E72f8xfe9s&amp;start=26" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/3E72f8xfe9s/hq1.jpg" alt="Dead Bug" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
 
     <div class="exercise">
       <h3>Crunches <span class="phase core">Upper Abs</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/MiC8uogQhWY" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/MiC8uogQhWY/hqdefault.jpg" alt="Crunches" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
+      <h3>Pillow Toe Reaches <span class="phase core">Full Abs / Pillow</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=_jPu-rvYgEU&amp;start=8" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/_jPu-rvYgEU/hq3.jpg" alt="Pillow Toe Reaches" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -584,6 +624,14 @@
     </div>
 
     <div class="exercise">
+      <h3>Alternating Leg Lowers <span class="phase core">Lower Abs / Pillow</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=_jPu-rvYgEU" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/_jPu-rvYgEU/hqdefault.jpg" alt="Alternating Leg Lowers" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
       <h3>Tuck Ins <span class="phase core">Full / Lower Abs</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/6KF9zIej2GM" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/6KF9zIej2GM/hqdefault.jpg" alt="Tuck Ins (variations)" loading="lazy">
@@ -592,9 +640,9 @@
     </div>
 
     <div class="exercise">
-      <h3>Straight Leg Raises <span class="phase core">Lower Abs</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/khnALX2LAOs" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/khnALX2LAOs/hqdefault.jpg" alt="Straight Leg Raises" loading="lazy">
+      <h3>Boat Pose Scissors <span class="phase core">Abs / Endurance</span></h3>
+      <a class="vtile" href="https://www.youtube.com/watch?v=3E72f8xfe9s&amp;start=11" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/3E72f8xfe9s/hq1.jpg" alt="Boat Pose Scissors" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -615,6 +663,14 @@
     <h2 class="section-title">Legs</h2>
 
     <div class="exercise">
+      <h3>Calf Raises <span class="phase lower">Calves</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/jsOeqL0pXI4" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/jsOeqL0pXI4/hqdefault.jpg" alt="Calf Raises" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
+
+    <div class="exercise">
       <h3>Forward &amp; Reverse Lunges <span class="phase lower">Quads / Glutes</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/38xlLGfguz4" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/38xlLGfguz4/hqdefault.jpg" alt="Forward & Reverse Lunges" loading="lazy">
@@ -626,22 +682,6 @@
       <h3>Side Lunges <span class="phase lower">Adductors / Glutes</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/TnOkq6KfHsM" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/TnOkq6KfHsM/hqdefault.jpg" alt="Side Lunges" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Single Leg Deadlifts <span class="phase lower">Hamstrings / Glutes</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/4X1Tre5hTnY" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/4X1Tre5hTnY/hqdefault.jpg" alt="Single Leg Deadlifts" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Calf Raises <span class="phase lower">Calves</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/jsOeqL0pXI4" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/jsOeqL0pXI4/hqdefault.jpg" alt="Calf Raises" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -660,6 +700,14 @@
   <!-- ===================== FACE ===================== -->
   <section class="main-section" id="face">
     <h2 class="section-title">Face</h2>
+
+    <div class="exercise">
+      <h3>Jaw Open-Wide Stretch <span class="phase face">Jaw</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/4-dnyo9zAvk" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/4-dnyo9zAvk/hqdefault.jpg" alt="Jaw Open-Wide Stretch" loading="lazy">
+        <span class="play">&#9654;</span>
+      </a>
+    </div>
 
     <div class="exercise">
       <h3>Fish Face <span class="phase face">Cheeks</span></h3>
@@ -689,14 +737,6 @@
       <h3>Kiss the Ceiling <span class="phase face">Jaw / Double Chin</span></h3>
       <a class="vtile" href="https://youtube.com/shorts/FQ52JNdeQK4" target="_blank" rel="noopener">
         <img src="https://img.youtube.com/vi/FQ52JNdeQK4/hqdefault.jpg" alt="Kiss the Ceiling" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
-    <div class="exercise">
-      <h3>Jaw Open-Wide Stretch <span class="phase face">Jaw</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/4-dnyo9zAvk" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/4-dnyo9zAvk/hqdefault.jpg" alt="Jaw Open-Wide Stretch" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
@@ -770,14 +810,6 @@
       </a>
     </div>
 
-    <div class="exercise">
-      <h3>Standing Quad Stretch <span class="phase stretch">Lower Body Stretch</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/ZKMYmIqnzrU" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/ZKMYmIqnzrU/hqdefault.jpg" alt="Standing Quad Stretch" loading="lazy">
-        <span class="play">&#9654;</span>
-      </a>
-    </div>
-
   </section>
   <!-- =================== END STRETCHING =================== -->
 
@@ -786,17 +818,17 @@
     <h2 class="section-title">Breathing</h2>
 
     <div class="exercise">
-      <h3>Anulom Vilom <span class="phase breath">Alternate Nostril</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/zd_nFwlAEII" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/zd_nFwlAEII/hqdefault.jpg" alt="Anulom Vilom" loading="lazy">
+      <h3>Kapalbhati <span class="phase breath">Skull-Shining Breath</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/-nwPikR_qWg" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/-nwPikR_qWg/hqdefault.jpg" alt="Kapalbhati" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
 
     <div class="exercise">
-      <h3>Kapalbhati <span class="phase breath">Skull-Shining Breath</span></h3>
-      <a class="vtile" href="https://youtube.com/shorts/-nwPikR_qWg" target="_blank" rel="noopener">
-        <img src="https://img.youtube.com/vi/-nwPikR_qWg/hqdefault.jpg" alt="Kapalbhati" loading="lazy">
+      <h3>Anulom Vilom <span class="phase breath">Alternate Nostril</span></h3>
+      <a class="vtile" href="https://youtube.com/shorts/zd_nFwlAEII" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/zd_nFwlAEII/hqdefault.jpg" alt="Anulom Vilom" loading="lazy">
         <span class="play">&#9654;</span>
       </a>
     </div>
